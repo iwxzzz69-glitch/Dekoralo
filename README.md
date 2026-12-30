@@ -1,0 +1,36 @@
+# Dekorato · sitio web
+
+Sitio estático (HTML + CSS + JS), sin instalación ni servidor. Se despliega tal cual en Vercel.
+
+## Qué editar (todo lo demás no hace falta tocarlo)
+- `js/config.js` → WhatsApp, Instagram, TikTok, dirección, horario, datos de Yape y cuenta.
+  - `whatsapp` va con código de país y sin signos: `"51987654321"`. Mientras esté vacío, los botones de WhatsApp avisan que falta configurarlo.
+- `js/carta.js` → las 8 tortas: nombre, descripción, precio, porciones y foto.
+- `images/` → sube aquí las fotos (JPG, ~1000 px de ancho) y escribe su ruta en `carta.js`, ej. `foto: "images/chocolate.jpg"`.
+- `assets/yape-qr.png` → sube tu QR de Yape con ese nombre y aparece solo.
+- Foto de portada (opcional): agrega `fotoPrincipal: "images/portada.jpg"` en `js/config.js`.
+
+## Cómo funciona el pedido
+- Cada torta de la carta abre WhatsApp con el mensaje "quiero pedir: …".
+- El formulario "Cotiza tu torta" arma el mensaje y abre WhatsApp. No hay servidor ni base de datos: no se guarda nada.
+- El pago es manual por Yape o transferencia (el cliente envía la captura por WhatsApp).
+
+## Publicar en Vercel
+Opción A (la más simple, sin código):
+1. Sube esta carpeta a un repositorio de GitHub.
+2. En vercel.com → Add New → Project → importa el repositorio.
+3. Framework Preset: "Other". Build command y Output directory: déjalos vacíos. Deploy.
+4. Cada vez que cambies un archivo en GitHub, Vercel actualiza la página sola.
+
+Opción B (desde la computadora): instala Node, abre la carpeta en una terminal y ejecuta `npx vercel` (la primera vez pide iniciar sesión), luego `npx vercel --prod`.
+
+Dominio propio: Vercel → Project → Settings → Domains.
+
+## Vista previa al compartir
+La imagen `og-image.png` es la que aparece cuando alguien envía el enlace por WhatsApp. Después del primer despliegue, en `index.html` cambia `TU-DOMINIO` (en la línea `og:image`) por la dirección real, por ejemplo `dekorato.vercel.app`, y vuelve a desplegar.
+
+## Pendiente
+- Fotos reales, precios y porciones.
+- Número de WhatsApp, usuarios de redes, dirección y horario.
+- QR y datos de Yape / cuenta bancaria.
+- Fuente de la marca "Star Avenue": no se pudo cargar desde Google Fonts. Se usa Yeseva One como reemplazo; si hay archivo de fuente con licencia, se puede agregar en `css/styles.css`.

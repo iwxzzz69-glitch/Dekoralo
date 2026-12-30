@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dekorato · Tortas hechas a mano</title>
+  <meta name="description" content="Tortas y postres hechos a mano. Elige de la carta o cotiza tu torta personalizada. Recojo y delivery. Pagos con Yape o transferencia.">
+  <meta name="theme-color" content="#B6DCCC">
+  <!-- Vista previa al compartir (WhatsApp, Facebook…). Después del primer despliegue,
+       cambia TU-DOMINIO por la dirección real de la página (ej. dekorato.vercel.app). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Dekorato">
+  <meta property="og:title" content="Dekorato · Tortas hechas a mano">
+  <meta property="og:description" content="Elige de la carta o cotiza tu torta personalizada. Recojo y delivery. Pagos con Yape o transferencia.">
+  <meta property="og:image" content="https://TU-DOMINIO/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#carta">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a href="#inicio" class="top__logo" aria-label="Dekorato, ir al inicio"><img src="assets/logo-verde.svg" alt="Dekorato" width="190" height="41"></a>
+      <button class="top__burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="top__nav" id="nav" aria-label="Principal">
+        <a href="#carta">La carta</a>
+        <a href="#personalizadas">Personalizadas</a>
+        <a href="#como">Cómo pedir</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn btn--teal top__cta" data-wa href="#contacto">Pedir por WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Inicio -->
+    <section id="inicio" class="hero">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <span class="pill">Tortas y postres artesanales</span>
+          <h1>Tortas hechas a mano para tus días especiales</h1>
+          <p class="lead">Elige una torta de la carta o cuéntanos tu idea y la hacemos a tu medida.</p>
+          <div class="row">
+            <a class="btn btn--ink" href="#carta">Ver la carta</a>
+            <a class="btn btn--white" href="#personalizadas">Cotizar mi torta</a>
+          </div>
+          <ul class="chips">
+            <li>Recojo en tienda</li>
+            <li>Delivery a todas las zonas</li>
+            <li>Yape o transferencia</li>
+          </ul>
+        </div>
+        <div class="hero__pic">
+          <div class="photo photo--hero" id="heroFoto" role="img" aria-label="Torta destacada de Dekorato">
+            <img class="photo__iso" src="assets/isotipo-verde.svg" alt="" width="120" height="120">
+          </div>
+          <div class="stamp" aria-hidden="true">Hecho<br>a mano</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true">Tortas · Personalizadas · Recojo · Delivery · Yape</div>
+
+    <!-- Carta -->
+    <section id="carta" class="carta">
+      <div class="head">
+        <h2>La carta</h2>
+        <p>Nuestras tortas básicas, con precio fijo. ¿Quieres otro diseño? Pídelo personalizado.</p>
+      </div>
+      <div class="menu" id="menu" aria-live="polite"></div>
+    </section>
+
+    <!-- Personalizadas -->
+    <section id="personalizadas" class="custom">
+      <div class="wrap custom__in">
+        <div class="custom__text">
+          <span class="pill">Tortas personalizadas</span>
+          <h2>¿Tienes un modelo en mente?</h2>
+          <p class="lead">Cuéntanos tu idea y te cotizamos según el diseño, el tamaño y la decoración. Si tienes una foto de referencia, envíala por WhatsApp después de este formulario.</p>
+          <ol class="steps3">
+            <li><span>1</span>Llenas el formulario</li>
+            <li><span>2</span>Se abre WhatsApp con tu pedido listo</li>
+            <li><span>3</span>Te cotizamos y confirmas con tu pago</li>
+          </ol>
+        </div>
+
+        <form class="card form" id="cotizar" novalidate>
+          <h3>Cotiza tu torta</h3>
+          <div class="field">
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="f-fecha">Fecha del evento</label>
+              <input id="f-fecha" name="fecha" type="date" required>
+            </div>
+            <div class="field">
+              <label for="f-porciones">Porciones (aprox.)</label>
+              <input id="f-porciones" name="porciones" type="number" min="1" inputmode="numeric" placeholder="Ej. 20">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-ocasion">Ocasión</label>
+            <select id="f-ocasion" name="ocasion">
+              <option>Cumpleaños</option>
+              <option>Boda</option>
+              <option>Baby shower</option>
+              <option>Aniversario</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-idea">Describe tu torta</label>
+            <textarea id="f-idea" name="idea" rows="4" placeholder="Sabor, colores, tema, mensaje en la torta…" required></textarea>
+          </div>
+          <fieldset class="field">
+            <legend>¿Cómo la recibes?</legend>
+            <label class="radio"><input type="radio" name="entrega" value="Recojo" checked> Recojo</label>
+            <label class="radio"><input type="radio" name="entrega" value="Delivery"> Delivery (el costo lo asume el cliente)</label>
+          </fieldset>
+          <div class="field" id="distritoBox" hidden>
+            <label for="f-distrito">Distrito de entrega</label>
+            <input id="f-distrito" name="distrito" type="text" autocomplete="address-level2">
+          </div>
+          <p class="err" id="formError" role="alert" hidden></p>
+          <button class="btn btn--teal btn--block" type="submit">Enviar por WhatsApp</button>
+          <p class="fine">Se abrirá WhatsApp con tu mensaje listo. No enviamos nada hasta que tú lo envíes.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Cómo pedir -->
+    <section id="como" class="how wrap">
+      <div class="head"><h2>Cómo pedir</h2></div>
+      <div class="cards3">
+        <article class="card"><span class="num">1</span><h3>Elige tu torta</h3><p>Escoge una de la carta o envíanos tu modelo para cotizarlo.</p></article>
+        <article class="card"><span class="num">2</span><h3>Confirma y paga</h3><p>Acordamos la fecha y pagas con Yape o transferencia.</p></article>
+        <article class="card"><span class="num">3</span><h3>Recoge o pide delivery</h3><p>Recoge en <span data-cfg="direccionRecojo"></span> o te lo enviamos a cualquier zona. El costo del delivery lo asume el cliente.</p></article>
+      </div>
+    </section>
+
+    <!-- Pagos -->
+    <section id="pagos" class="pay">
+      <div class="wrap pay__in">
+        <div class="pay__text">
+          <h2>Paga con Yape o transferencia</h2>
+          <p>Una vez confirmado tu pedido, haces el pago y nos envías la captura por WhatsApp. Así reservamos tu fecha.</p>
+          <ul class="checks">
+            <li>Yape: escanea el QR o yapea al número</li>
+            <li>Transferencia a la cuenta indicada</li>
+            <li>Adelanto para separar la fecha: <span data-cfg="adelanto"></span></li>
+          </ul>
+        </div>
+        <div class="card paycard">
+          <div class="qr" id="qrBox">
+            <img id="qrImg" alt="Código QR de Yape de Dekorato" hidden>
+            <span id="qrPlaceholder">Código QR de Yape</span>
+          </div>
+          <p class="paycard__main"><span data-cfg="yapeNumero"></span></p>
+          <p>Titular: <span data-cfg="yapeTitular"></span></p>
+          <p class="paycard__sub">Transferencia: <span data-cfg="banco"></span> · <span data-cfg="cuenta"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact wrap">
+      <h2>Hagamos tu pedido</h2>
+      <p>Escríbenos por WhatsApp o Instagram y te respondemos para coordinar tu torta.</p>
+      <div class="row row--center">
+        <a class="btn btn--teal" data-wa href="#contacto">WhatsApp · <span data-cfg="whatsappVisible"></span></a>
+        <a class="btn btn--white" id="igBtn" href="#contacto" hidden target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn--white" id="ttBtn" href="#contacto" hidden target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <p class="fine">Recojo en <span data-cfg="direccionRecojo"></span> · Horario: <span data-cfg="horario"></span></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <img src="assets/logo-menta.svg" alt="Dekorato" width="200" height="43">
+      <span>© <span id="year"></span> Dekorato</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/carta.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
