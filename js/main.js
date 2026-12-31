@@ -114,7 +114,7 @@
   function picHTML(t) {
     return t.foto
       ? '<img class="photo__real" src="' + esc(t.foto) + '" alt="' + esc(t.nombre) + '" loading="lazy">'
-      : '<img class="photo__iso" src="assets/isotipo-verde.svg" alt="">';
+      : '<svg class="photo__iso" viewBox="0 0 1010.7 902.3" aria-hidden="true"><use href="#sym-iso"/></svg>';
   }
   var menu = $("#menu");
   if (menu) {
@@ -329,12 +329,18 @@
   var top = $(".top");
   var fab = $("#fab");
   var hero = $("#inicio");
+  var fillBar = $("#scrollFill");
   function onScroll() {
     var sy = window.pageYOffset || 0;
+    if (fillBar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      fillBar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, sy / max) : 0) + ")";
+    }
     if (top) top.classList.toggle("is-scrolled", sy > 8);
     if (fab) fab.classList.toggle("is-on", sy > (hero ? hero.offsetHeight * 0.6 : 400) && !window.__enContacto);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
 
   if ("IntersectionObserver" in window) {
@@ -353,6 +359,46 @@
     ["carta", "personalizadas", "como", "contacto"].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) io.observe(s);
+    });
+  }
+  // ---------- Sabores: cambian el color de toda la página ----------
+  var TEMAS = window.TEMAS || [];
+  var fila = $("#flavorsRow");
+  if (fila && TEMAS.length) {
+    var KEY = "dekorato-tema";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var root = document.documentElement;
+    var actual = root.getAttribute("data-tema") || "dekorato";
+    if (!TEMAS.some(function (t) { return t.id === actual; })) actual = "dekorato";
+
+    fila.innerHTML = TEMAS.map(function (t) {
+      return '<button type="button" class="flavor" data-tema="' + t.id + '" aria-pressed="false">' +
+        '<span class="flavor__dot">' + t.svg + '</span><span class="flavor__name">' + esc(t.nombre) + "</span></button>";
+    }).join("");
+
+    var btns = $$(".flavor", fila);
+    var aplicando;
+    function aplicar(id, animar) {
+      var t = TEMAS.filter(function (x) { return x.id === id; })[0] || TEMAS[0];
+      if (animar) {
+        document.body.classList.add("theming");
+        clearTimeout(aplicando);
+        aplicando = setTimeout(function () { document.body.classList.remove("theming"); }, 750);
+      }
+      if (t.id === "dekorato") root.removeAttribute("data-tema");
+      else root.setAttribute("data-tema", t.id);
+      if (meta) meta.setAttribute("content", t.mint);
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tema") === t.id)); });
+      return t;
+    }
+    aplicar(actual, false);
+
+    fila.addEventListener("click", function (e) {
+      var b = e.target.closest(".flavor");
+      if (!b) return;
+      var t = aplicar(b.getAttribute("data-tema"), true);
+      try { localStorage.setItem(KEY, t.id); } catch (err) {}
+      toast("Sabor: " + t.nombre);
     });
   }
 })();

@@ -61,8 +61,26 @@
   gsap.from(".custom__text > *", { y: 30, opacity: 0, stagger: 0.1, duration: 0.7, ease: "power3.out", scrollTrigger: once(".custom") });
   gsap.from(".form", { x: 50, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: once(".custom") });
 
-  // ----- Cómo pedir -----
-  gsap.from(".cards3 .card", { y: 50, opacity: 0, rotate: 2, stagger: 0.15, duration: 0.8, ease: "power3.out", scrollTrigger: once(".cards3") });
+  // ----- Cómo pedir: línea de tiempo que se llena al bajar -----
+  gsap.from(".timeline .card", { y: 50, opacity: 0, stagger: 0.15, duration: 0.8, ease: "power3.out", scrollTrigger: once(".timeline") });
+  var mm = gsap.matchMedia();
+  function lineaDeTiempo(eje) {
+    var nodos = q(".tl__node"), lineas = q(".tl__line b");
+    var from = {}; from[eje] = 0;
+    var to = {}; to[eje] = 1; to.ease = "none"; to.duration = 1;
+    var tl2 = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".timeline", start: "top 70%", end: "bottom 60%", scrub: 0.5 }
+    });
+    gsap.set(nodos.slice(1), { "--lit": 0 });
+    gsap.set(lineas, from);
+    nodos.forEach(function (n, i) {
+      if (i > 0) tl2.to(n, { "--lit": 1, duration: 0.25 });
+      if (lineas[i]) tl2.to(lineas[i], to);
+    });
+  }
+  mm.add("(min-width: 861px)", function () { lineaDeTiempo("scaleX"); });
+  mm.add("(max-width: 860px)", function () { lineaDeTiempo("scaleY"); });
 
   // ----- Pagos -----
   gsap.from(".pay__text > *", { y: 30, opacity: 0, stagger: 0.1, duration: 0.7, ease: "power3.out", scrollTrigger: once(".pay") });
