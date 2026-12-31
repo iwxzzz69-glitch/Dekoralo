@@ -10,8 +10,16 @@ Sitio estático (HTML + CSS + JS), sin instalación ni servidor. Se despliega ta
 - `assets/yape-qr.png` → sube tu QR de Yape con ese nombre y aparece solo.
 - Foto de portada (opcional): agrega `fotoPrincipal: "images/portada.jpg"` en `js/config.js`.
 
+## Animaciones e interacción
+- Las animaciones usan GSAP y ScrollTrigger (librería gratuita, incluida en `assets/vendor/`, no necesita internet). Están en `js/animations.js`.
+- Si el visitante tiene activado "reducir movimiento" en su teléfono o computadora, la página se muestra sin animaciones.
+- Para quitar todas las animaciones, borra la línea `<script src="js/animations.js" defer></script>` de `index.html`.
+- Al tocar una torta de la carta se abre una ventana para pedirla con fecha, mensaje en la torta y entrega.
+- El formulario de personalizadas tiene 3 pasos (tu torta, fecha y entrega, resumen).
+- El botón "Pedir" flotante aparece al bajar y se oculta en la sección de contacto.
+
 ## Cómo funciona el pedido
-- Cada torta de la carta abre WhatsApp con el mensaje "quiero pedir: …".
+- Cada torta de la carta abre una ventana; al confirmar, se abre WhatsApp con el mensaje "quiero pedir: …", la fecha, el mensaje en la torta y la entrega.
 - El formulario "Cotiza tu torta" arma el mensaje y abre WhatsApp. No hay servidor ni base de datos: no se guarda nada.
 - El pago es manual por Yape o transferencia (el cliente envía la captura por WhatsApp).
 
